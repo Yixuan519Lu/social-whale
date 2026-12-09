@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [whale-social]
+  pull_request:
+    branches: [whale-social]
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.x'
+      - name: Check JavaScript syntax
+        run: |
+          node --check lib/index.js
+          for file in lib/*.mjs lib/plugins/*.mjs lib/runtime/*.mjs lib/settings-client.js assets/*.js; do node --check "$file"; done
+      - name: Verify plugin admission and lifecycle
+        run: node --test tools/plugin-admission-test.mjs
+      - name: Check widget layers and settings
+        run: |
+          node tools/z-layer-audit.mjs assets/whale-widget.js
+          node tools/check-dead-settings.mjs
+      - name: Check for development paths
+        run: |
+          if grep -n 'TestBox' lib/index.js lib/accounting.mjs assets/whale-widget.js; then exit 1; fi
+      - name: Verify package metadata
+        run: |
+          node --input-type=commonjs -e "const p = require('./package.json'); if (p.name !== 'dsh-whale-widget' || !/^\d+\.\d+\.\d+/.test(p.version)) process.exit(1)"
+      - name: Audit source and packaged plugin
+        run: node tools/ci-audit.mjs
+      - name: Run audit self-tests
+        run: node tools/ci-audit-selftest.mjs
+      - name: Test browsing, accounts and persona
+        run: |
+          DSHW_TEST_CHROME=google-chrome node --test tools/*-test.mjs
+          python3 tools/tieba-inbox-test.py
+      - name: Verify Tieba adapter with the published codecs
+        run: |
+          npm install --ignore-scripts --no-package-lock --include=optional
+          DSHW_TEST_TIEBA_CODEC=1 node --test --test-name-pattern='published Tieba codec' tools/activity-test.mjs
+          python3 -m venv "$RUNNER_TEMP/whale-tieba"
+          "$RUNNER_TEMP/whale-tieba/bin/pip" install 'aiotieba==4.8.2'
+          "$RUNNER_TEMP/whale-tieba/bin/python" -c 'from aiotieba import Client; assert all(hasattr(Client, n) for n in ("get_replys", "get_ats", "get_comments", "get_fid"))'

@@ -1,0 +1,58 @@
+{
+  "_说明": [
+    "ci-audit 第 ⑤ 项（注入面）的允许清单。",
+    "只有「右侧不是静态字面量」的 innerHTML/outerHTML 赋值才会走到这里 —— 也就是可能把外部数据当 HTML 写进页面的地方。",
+    "格式：\"<文件路径> :: <左侧表达式><.innerHTML|.outerHTML> = <右侧表达式>\"，左右都用 trim 后的原文匹配。",
+    "新增条目必须写明数据来源，并回答一句：这个值会不会随外部输入变化？答不上来就不要加，改成转义。"
+  ],
+  "allow": [
+    {
+      "key": "assets/whale-widget.js :: dshwvTplHelpEl.innerHTML = html",
+      "why": "bubbleTplHelpItems() 使用内置占位符名称生成说明。"
+    },
+    {
+      "key": "assets/whale-widget.js :: el.innerHTML = html",
+      "why": "dshwvHintShow() 的调用方传入内置帮助文本。"
+    },
+    {
+      "key": "assets/whale-widget.js :: dshwvToastEl.innerHTML = msg",
+      "why": "msg 是本文件组合的动态提示，写入时未经转义。调用方须确保内容可信。"
+    },
+    {
+      "key": "assets/whale-widget.js :: stage.innerHTML = svgEl.outerHTML",
+      "why": "预览复用当前页面中已经渲染的 SVG 节点。"
+    },
+    {
+      "key": "assets/whale-widget.js :: bubbleShapeBox.innerHTML = FRAME_CLASSIC_MARKUP",
+      "why": "FRAME_CLASSIC_MARKUP 为静态 SVG，仅替换形状容器，保留气泡正文和动图。"
+    },
+    {
+      "key": "assets/whale-widget.js :: bubbleShapeBox.innerHTML = frameSvgMarkup(resolveFrameForStep(null), null)",
+      "why": "初始形状由 frameSvgMarkup() 渲染。自定义 SVG 采用宿主 frameSvgSanitize() 的允许列表。"
+    },
+    {
+      "key": "assets/whale-widget.js :: bubbleShapeBox.innerHTML = frameSvgMarkup(frame, override)",
+      "why": "frameSvgMarkup() 只重绘形状容器。自定义 SVG 在客户端经过 frameSvgClean()，保存时宿主会再次过滤。"
+    },
+    {
+      "key": "assets/whale-widget.js :: shape.innerHTML = frameSvgMarkup(frameEditDraft, null)",
+      "why": "编辑器使用 frameSvgMarkup() 预览草稿，输入的自定义 SVG 先经过 frameSvgClean()。"
+    },
+    {
+      "key": "assets/whale-widget.js :: stage.innerHTML = frameSvgMarkup(o.frame, o.override || null)",
+      "why": "预览舞台使用本机配置中的框和覆盖参数，经客户端过滤和归一化后渲染。保存时宿主再次校验。"
+    },
+    {
+      "key": "assets/whale-widget.js :: b.innerHTML = frameIconSvg(kind)",
+      "why": "frameIconSvg() 根据内部动作名选择静态 SVG。"
+    },
+    {
+      "key": "assets/whale-widget.js :: th.innerHTML = frameThumbMarkup(frame, null)",
+      "why": "frameThumbMarkup() 用经过宿主过滤的本机框数据生成 SVG 缩略图。"
+    },
+    {
+      "key": "assets/whale-widget.js :: th.innerHTML = frameThumbMarkup(frame || frameBuiltin(), null)",
+      "why": "框选择器使用框库中的数据或内置框，经过 frameSvgClean() 过滤后生成缩略图。"
+    }
+  ]
+}

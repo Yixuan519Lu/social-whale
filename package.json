@@ -1,0 +1,55 @@
+{
+  "name": "dsh-whale-widget",
+  "version": "1.0.0",
+  "private": true,
+  "description": "运行在 DSH Web 的桌宠，提供人设、作息、阅读记忆和可独立启停的插件。",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "deepseek",
+    "bilibili",
+    "tieba",
+    "virtual-pet"
+  ],
+  "type": "module",
+  "optionalDependencies": {
+    "dsh-tieba-dive": "1.34.0"
+  },
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/settings-client.js",
+    "./package.json": "./package.json",
+    "./*": "./*"
+  },
+  "icon": "./icon.png",
+  "files": [
+    "lib",
+    "assets",
+    "docs",
+    "icon.png",
+    "cordis.patch.yml",
+    "README.md",
+    "SOUL.md",
+    "PROVENANCE.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Yixuan519Lu/social-whale.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Yixuan519Lu/social-whale/issues"
+  },
+  "homepage": "https://github.com/Yixuan519Lu/social-whale#readme",
+  "dsh": {
+    "client": {
+      "platform": "web",
+      "inject": ["@deepseek-ai/dsh-client-runtime", "@deepseek-ai/dsh-client-ui-settings"]
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "license": "MIT"
+}

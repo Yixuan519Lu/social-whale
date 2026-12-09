@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="east_fan" viewBox="0 0 64 64">
+    <path fill="#90cfe5" stroke="#427e9d" stroke-width="2" d="M26 54 7 32Q2 24 10 20Q9 12 18 13Q22 5 30 10Q37 4 42 12Q51 8 53 18Q63 21 57 32L38 54Z"/>
+    <path fill="none" stroke="#477fab" stroke-width="2" d="m13 22 17 29-9-35m11-4 1 38 10-34m8 6L36 51"/>
+  </symbol>
+  <symbol id="east_rice" viewBox="0 0 64 64">
+    <path fill="#fbf2d6" stroke="#99866c" stroke-width="2" d="M44 8q-1 11 7 19c11 19-6 32-22 29C9 53 7 29 23 22q14-5 21-14Z"/>
+    <path fill="none" stroke="#c6ad89" stroke-width="3" d="M44 18q-5 10-18 13c-11 3-10 17-1 20m8-15c11-7 19 4 11 10-5 4-12 0-8-5"/>
+  </symbol>
+  <symbol id="east_peach" viewBox="0 0 64 64">
+    <path fill="#f6b8ad" stroke="#a86068" stroke-width="2" d="M8 41Q6 26 22 17q12-12 20-1 13 4 16 22-3 15-23 16Q15 55 8 41Z"/>
+    <path fill="none" stroke="#d98885" stroke-width="2" d="M12 40q19 17 41-3M14 33q18 16 36-3M20 26q14 11 24-3"/>
+  </symbol>
+  <symbol id="east_honey" viewBox="0 0 64 64">
+    <path fill="#edb45c" stroke="#916332" stroke-width="2" d="m36 5 4 12 6 7-1 5 7 7-1 5q9 8 3 14-19 6-37-2-5-9 5-17l-1-6 7-9 1-6Z"/>
+    <path fill="none" stroke="#ab763a" stroke-width="3" d="m28 22 12-4m-18 14 23-6M19 43l31-8m-29 16 31-10"/>
+  </symbol>
+  <symbol id="west_moon" viewBox="0 0 64 64">
+    <path fill="#a8cada" stroke="#597f99" stroke-width="2" d="M49 10C24 9 7 28 13 45c6 18 34 17 44-2-13 9-25 4-26-5S36 19 49 10Z"/>
+    <path fill="none" stroke="#e0f2ef" stroke-width="3" d="M33 18C4 41 25 60 45 50"/>
+  </symbol>
+  <symbol id="west_cloud" viewBox="0 0 64 64">
+    <path fill="#e5e1d2" stroke="#898980" stroke-width="2" d="M8 46q7-9 13-22 8-16 23-14-7 10 0 16l12 18q1 11-22 12Q12 57 8 46Z"/>
+    <path fill="none" stroke="#afac9a" stroke-width="2" d="m15 43 15-22m-4 25 8-23m3 22 1-22m10 20-5-15M11 48q19 10 43-2"/>
+  </symbol>
+  <symbol id="west_rose" viewBox="0 0 64 64">
+    <path fill="#e7a3ba" stroke="#a36583" stroke-width="2" d="m29 55-6-8C12 44 4 35 7 29q0-6 7-7-1-9 8-9 3-9 12-4 9-4 13 5 9 0 9 9 9 5 0 16L39 50l-2 6Z"/>
+    <path fill="none" stroke="#bd6f94" stroke-width="3" d="M13 29q7 12 16 16m-8-25 11 26m2-32v32m11-27-8 27m15-19L39 44"/>
+  </symbol>
+  <symbol id="west_tiger" viewBox="0 0 64 64">
+    <path fill="#e8b66b" stroke="#8f6544" stroke-width="2" d="M10 42C4 31 17 15 37 11q15-5 18 8c9 17-1 35-22 36Q15 56 10 42Z"/>
+    <path fill="#946444" d="m16 37 7-13 3 4-7 11Zm10-15 8-6 2 5-7 6Zm11 8 7-13 4 6-8 10Zm6 10 9-10 1 7-8 8Zm-16 4 5-10 3 5-5 9Z"/>
+    <path fill="none" stroke="#fff0c4" stroke-width="2" d="M16 46q18 11 35-7"/>
+  </symbol>
+</svg>
