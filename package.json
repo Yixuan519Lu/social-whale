@@ -1,6 +1,6 @@
 {
   "name": "dsh-whale-widget",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "运行在 DSH Web 的桌宠，提供人设、作息、阅读记忆和可独立启停的插件。",
   "keywords": [

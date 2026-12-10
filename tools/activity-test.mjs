@@ -178,6 +178,35 @@ test('Bilibili routes mentions and replies to the received video comment; accoun
   assert.equal(result.length,1)
 })
 
+test('QQ answers the official URL verification example without dispatching a message', async () => {
+  // Public test vector from QQ's Webhook documentation.
+  const account = async () => ({ appId:'11111111', appSecret:'DG5g3B4j9X2KOErG' })
+  const timestamp = '1725442341'
+  const plain = 'Arq0D5A61EgUu4OxUvOp'
+  const challenge = { op:13, d:{ event_ts:timestamp, plain_token:plain } }
+  const headers = { 'x-bot-appid':'11111111', 'user-agent':'QQBot-Callback' }
+  function callback(body, requestHeaders = headers) {
+    return qqCallback({
+      account, headers:requestHeaders, raw:Buffer.from(JSON.stringify(body)),
+      now:() => Number(timestamp) * 1000,
+      enabled:() => assert.fail('verification must not enter the chat pipeline'),
+      reply:() => assert.fail('verification must not send a message'),
+    })
+  }
+  assert.deepEqual(await callback(challenge), [200, {
+    plain_token:plain,
+    signature:'87befc99c42c651b3aac0278e71ada338433ae26fcb24307bdc5ad38c1adc2d01bcfcadc0842edac85e85205028a1132afe09280305f13aa6909ffc2d652c706',
+  }])
+  for (const wrongHeaders of [{}, { 'x-bot-appid':'22222222' },
+    { ...headers, 'x-signature-timestamp':timestamp }, { ...headers, 'x-signature-ed25519':'' }]) {
+    assert.equal((await callback(challenge, wrongHeaders))[0], 403)
+  }
+  assert.equal((await callback({ op:0, t:'GROUP_AT_MESSAGE_CREATE' }))[0], 403)
+  assert.equal((await callback({ op:1 }))[0], 403)
+  assert.equal((await callback({ op:13, d:{ event_ts:'1725441700', plain_token:plain } }))[0], 400)
+  assert.equal((await callback({ op:13, d:{ event_ts:timestamp, plain_token:'two words' } }))[0], 400)
+})
+
 test('QQ verifies signed callbacks, ignores plain group messages and replies to the original message ID', async () => {
   const appId='42', appSecret='a'.repeat(32)
   const time=Date.now(), stamp=String(Math.floor(time/1000))
@@ -198,6 +227,7 @@ test('QQ verifies signed callbacks, ignores plain group messages and replies to 
   const [,answer]=await callback(challenge)
   assert.ok(verify(null,Buffer.from(stamp+'xyz'),createPublicKey(privateKey),Buffer.from(answer.signature,'hex')))
   const d={id:'m1',group_openid:'g',author:{member_openid:'p'},timestamp:new Date(time).toISOString(),content:'hi'}
+  assert.equal((await callback({op:0,t:'GROUP_AT_MESSAGE_CREATE',d},false))[0],403)
   await callback({op:0,t:'GROUP_MESSAGE_CREATE',d})
   assert.equal(received.length,0)
   const mentions = [{ member_openid: 'target', member_nickname: '小明', scope: 'single' }]

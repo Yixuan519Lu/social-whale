@@ -8,7 +8,7 @@
 
 打开「小鲸鱼设置 → 聊天 → QQ 群聊」。模块默认启用；要接收消息，需先在 DSH 配好 DeepSeek Key，保存 QQ 开放平台机器人的 AppID、AppSecret，配置好 HTTPS 回调并开启 QQ 群接话。
 
-在 DSH 服务环境设置 `DSHW_QQ_WEBHOOK_PORT=9317` 后重启。用现有 HTTPS 反向代理将 `/social-whale/qq` 转发到 `http://127.0.0.1:9317/social-whale/qq`（DSH 与代理在同一网络命名空间时适用）。在 QQ 开放平台登记对应的公网 HTTPS 地址，订阅 `GROUP_AT_MESSAGE_CREATE`，把机器人加入测试群。回调会校验平台签名。[QQ 开放平台机器人文档](https://bot.q.qq.com/wiki/develop/api-v2/)
+在 DSH 服务环境设置 `DSHW_QQ_WEBHOOK_PORT=9317` 后重启。用现有 HTTPS 反向代理将 `/social-whale/qq` 转发到 `http://127.0.0.1:9317/social-whale/qq`（DSH 与代理在同一网络命名空间时适用）。在 QQ 开放平台选择 Webhook，填写公网 HTTPS 回调地址并保存。地址验证通过后，订阅 `GROUP_AT_MESSAGE_CREATE`，将机器人加入测试群，在鲸鱼清醒时 @ 它发送一条消息。[QQ 官方回调说明](https://bot.q.qq.com/wiki/develop/api-v2/dev-prepare/interface-framework/event-emit.html)
 
 ## 权限与资源
 
@@ -29,6 +29,8 @@
 模块登记群回调、接话准入和发送前的成员授权复核。宿主管理监听器启停、接话额度和工具可见性。
 
 ## 验收场景
+
+保存回调地址时，平台发送 `op: 13` 挑战。匹配本机 AppID 的首次验证可以省略事件签名头，鲸鱼用 AppSecret 为近期挑战签名并返回 HTTP 200。这个应答不调用模型。群消息仍须通过平台签名校验。手动 POST 一个无签名的 `{}` 会返回 HTTP 403。官方示例的应答签名在 `activity-test.mjs` 中逐字节核对。
 
 在同一群用普通成员和主人测试同一句浏览请求，再把主人改回「可对话」，核对工具权限已收回。另一个群不能读到本群的进度。权限隔离和接话流程由 `qq-permissions-test.mjs`、`activity-test.mjs` 覆盖；公网回调与消息送达需在绑定的机器人上验证。
 
